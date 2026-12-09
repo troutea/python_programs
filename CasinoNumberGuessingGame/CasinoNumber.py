@@ -5,7 +5,7 @@ The winning prize depends on the difficulty of the game. The program implements 
 It also uses other features such as loops and conditionals to create a logical structure."""
 
 
-#step 1
+#step 1 completed
 import random
 from dataclasses import dataclass
 from enum import Enum
@@ -29,6 +29,21 @@ DIFFICULTY_SETTINGS: dict[Difficulty, DifficultyConfig] = {
         Difficulty.MEDIUM: DifficultyConfig("Medium", max_number=50, max_attempts=6, multiplier=5),
         Difficulty.HARD: DifficultyConfig("Hard", max_number=100, max_attempts=7, multiplier=10),
     }
+
+#Step 3 Create a class to store the players name and bankroll, and encapsulate bet/payout logic:
+
+class Player:
+    def __init__(self, name: str, balance: int =100) -> None:
+        self.name = name
+        self.balance = balance
+
+    def place_bet(self, amount: int) -> None:
+        if amount <= 0 or amount > self.balance:
+            raise ValueError("Invalidbet amount")
+        self.balance -= amount
+
+    def add_winnings(self, amount: int) -> None:
+        self.balance += amount
 
 
 
