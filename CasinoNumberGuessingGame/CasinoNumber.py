@@ -44,8 +44,8 @@ class Player:
         self.balance += amount
 
 
-# Standalone functions (0 spaces before `def`, outside class Player)
 def get_valid_int(prompt: str, min_val: int, max_val: int) -> int:
+    """Repeatedly prompt until the user enters an integer within [min_val, max_val]."""
     while True:
         try:
             value = int(input(prompt))
@@ -57,6 +57,7 @@ def get_valid_int(prompt: str, min_val: int, max_val: int) -> int:
 
 
 def choose_difficulty() -> DifficultyConfig:
+    """Display difficulty options and return the selected DifficultyConfig."""
     options = list(Difficulty)
     print("\nChoose a difficulty:")
     for index, level in enumerate(options, start=1):
@@ -93,7 +94,6 @@ class CasinoGame:
                 config.max_number,
             )
 
-            # Indented 12 spaces so this runs on EVERY attempt inside the loop
             if guess == secret_number:
                 prize = bet * config.multiplier
                 self.player.add_winnings(prize)
@@ -104,7 +104,6 @@ class CasinoGame:
             else:
                 print("Too high!")
 
-        # Indented 8 spaces so this runs inside play_round() after all guesses fail
         print(f"Out of guesses! The secret number was {secret_number}.")
 
 
